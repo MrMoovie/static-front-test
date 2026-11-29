@@ -1,0 +1,167 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>My First GitHub Pages Site</title>
+  <style>
+    :root {
+      --bg: #f8fafc;
+      --card: #ffffff;
+      --text: #0f172a;
+      --muted: #64748b;
+      --accent: #6366f1;
+      --accent-hover: #4f46e5;
+      --border: #e2e8f0;
+    }
+
+    body.dark {
+      --bg: #0f172a;
+      --card: #1e293b;
+      --text: #f8fafc;
+      --muted: #94a3b8;
+      --accent: #818cf8;
+      --accent-hover: #6366f1;
+      --border: #334155;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      background-color: var(--bg);
+      color: var(--text);
+      min-height: 100vh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 24px;
+      transition: background-color 0.3s ease, color 0.3s ease;
+    }
+
+    .card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 20px;
+      padding: 40px 32px;
+      max-width: 480px;
+      width: 100%;
+      text-align: center;
+      box-shadow: 0 20px 40px rgba(0, 0, 0, 0.08);
+      transition: background-color 0.3s ease, border-color 0.3s ease;
+    }
+
+    .badge {
+      display: inline-block;
+      background: rgba(99, 102, 241, 0.12);
+      color: var(--accent);
+      font-size: 0.8rem;
+      font-weight: 600;
+      padding: 6px 14px;
+      border-radius: 999px;
+      margin-bottom: 20px;
+      letter-spacing: 0.03em;
+    }
+
+    h1 {
+      font-size: 2rem;
+      margin-bottom: 12px;
+      line-height: 1.2;
+    }
+
+    p {
+      color: var(--muted);
+      line-height: 1.6;
+      margin-bottom: 28px;
+      font-size: 1rem;
+    }
+
+    .actions {
+      display: flex;
+      gap: 12px;
+      justify-content: center;
+      flex-wrap: wrap;
+    }
+
+    button {
+      cursor: pointer;
+      font-size: 0.95rem;
+      font-weight: 600;
+      padding: 12px 20px;
+      border-radius: 10px;
+      border: none;
+      transition: transform 0.15s ease, background-color 0.2s ease;
+    }
+
+    button:active {
+      transform: scale(0.97);
+    }
+
+    .btn-primary {
+      background: var(--accent);
+      color: #ffffff;
+    }
+
+    .btn-primary:hover {
+      background: var(--accent-hover);
+    }
+
+    .btn-secondary {
+      background: transparent;
+      color: var(--text);
+      border: 1px solid var(--border);
+    }
+
+    .btn-secondary:hover {
+      background: rgba(148, 163, 184, 0.12);
+    }
+
+    #status {
+      margin-top: 20px;
+      font-size: 0.9rem;
+      color: var(--accent);
+      min-height: 1.2em;
+      font-weight: 500;
+    }
+  </style>
+</head>
+<body>
+  <main class="card">
+    <span class="badge">LIVE ON GITHUB PAGES</span>
+    <h1>Hello, World!</h1>
+    <p>
+      This static webpage is hosted completely for free on GitHub Pages.
+      Edit <strong>index.html</strong> in your repository anytime to update it.
+    </p>
+
+    <div class="actions">
+      <button class="btn-primary" id="helloBtn">Say Hello</button>
+      <button class="btn-secondary" id="themeBtn">Toggle Dark Mode</button>
+    </div>
+
+    <div id="status"></div>
+  </main>
+
+  <script>
+    const helloBtn = document.getElementById("helloBtn");
+    const themeBtn = document.getElementById("themeBtn");
+    const status = document.getElementById("status");
+
+    let clicks = 0;
+    helloBtn.addEventListener("click", () => {
+      clicks++;
+      status.textContent = `It works! Button clicked ${clicks} ${clicks === 1 ? "time" : "times"}.`;
+    });
+
+    themeBtn.addEventListener("click", () => {
+      document.body.classList.toggle("dark");
+      const isDark = document.body.classList.contains("dark");
+      themeBtn.textContent = isDark ? "Toggle Light Mode" : "Toggle Dark Mode";
+    });
+  </script>
+</body>
+</html>
